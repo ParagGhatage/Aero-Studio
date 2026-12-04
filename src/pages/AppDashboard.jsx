@@ -110,7 +110,7 @@ const CATEGORIES = [
         />
       </svg>
     ),
-    disabled: true,
+    disabled: false,
   },
   {
     id: "videos",

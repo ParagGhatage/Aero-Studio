@@ -20,6 +20,8 @@ import Gallery from "./tools/Images/Gallery/Gallery";
 import Crop from "./tools/Images/Crop/Crop";
 import Compress from "./tools/Images/Compress/Compress";
 
+import Viewer from "./tools/pdfs/View/Viewer";
+
 /**
  * TOOL REGISTRY
  * Structure: { toolId, component, toolName, category }
@@ -35,7 +37,9 @@ export const toolRegistry = {
   },
   pdf: {
     hub: "PDFStudio",
-    tools: {},
+    tools: {
+      view: { component: Viewer, name: "PDF Viewer" },
+    },
   },
   videos: {
     hub: "VideoLab",

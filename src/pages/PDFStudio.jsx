@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 
 const TOOLS = [
-  {
+  {id:"view",
     name: "PDF Viewer",
     description:
       "Open and read local PDF files with page navigation, zoom, and text search.",
@@ -54,6 +54,7 @@ const TOOLS = [
     ),
   },
   {
+    id: "merge",
     name: "PDF Merger",
     description:
       "Combine multiple PDF files into a single document. Drag to reorder pages.",
@@ -92,7 +93,7 @@ const TOOLS = [
       </svg>
     ),
   },
-  {
+  {id:"split",
     name: "Splitter",
     description:
       "Extract specific pages or split a PDF into individual files by range.",
@@ -123,7 +124,7 @@ const TOOLS = [
       </svg>
     ),
   },
-  {
+  {id:"extract",
     name: "Text Extract",
     description:
       "Pull all text content out of a PDF for copying, searching or further processing.",
@@ -246,7 +247,11 @@ export default function PDFHub() {
       {/* Auto-filling Grid */}
       <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3">
         {TOOLS.map((t) => (
+          <div onClick={() => navigate(`/pdf/${t.id}`)}>
+
+          
           <ToolCard key={t.name} tool={t} />
+          </div>
         ))}
       </div>
     </div>
