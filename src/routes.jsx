@@ -21,6 +21,8 @@ import Crop from "./tools/Images/Crop/Crop";
 import Compress from "./tools/Images/Compress/Compress";
 
 import Viewer from "./tools/pdfs/View/Viewer";
+import Merge from "./tools/pdfs/Merge/Merge";
+import Split from "./tools/pdfs/Split/Split";
 
 /**
  * TOOL REGISTRY
@@ -39,6 +41,8 @@ export const toolRegistry = {
     hub: "PDFStudio",
     tools: {
       view: { component: Viewer, name: "PDF Viewer" },
+      merge: { component: Merge, name: "PDF Merger" },
+      split: { component: Split, name: "PDF Splitter" },
     },
   },
   videos: {

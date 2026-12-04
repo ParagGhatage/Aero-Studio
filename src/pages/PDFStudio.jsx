@@ -59,9 +59,9 @@ const TOOLS = [
     id: "merge",
     name: "PDF Merger",
     shortName: "Merge",
-    status: "soon",
+    status: "ready",
     description:
-      "Combine multiple PDF files into a single document. Drag to reorder pages.",
+      "Combine multiple PDF files into one document and arrange their order.",
     icon: (
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
         <rect
@@ -100,9 +100,9 @@ const TOOLS = [
   {id:"split",
     name: "Splitter",
     shortName: "Split",
-    status: "soon",
+    status: "ready",
     description:
-      "Extract specific pages or split a PDF into individual files by range.",
+      "Extract page ranges from a PDF into separate downloadable files.",
     icon: (
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
         <rect
@@ -259,7 +259,7 @@ export default function PDFHub() {
           PDF
         </div>
         <div className="text-[13px] text-[#555]">
-          View PDFs locally. More tools are coming soon.
+          View, merge, and split PDFs locally. Your files stay on your device.
         </div>
       </div>
 
@@ -267,7 +267,7 @@ export default function PDFHub() {
       <div className="h-[0.5px] bg-[#1E1E1E] my-8" />
 
       <div className="text-[10px] tracking-[0.18em] uppercase text-[#3A3A3A] mb-4 font-display">
-        Planned Tools
+        PDF Tools
       </div>
 
       {/* Mobile App Drawer */}
