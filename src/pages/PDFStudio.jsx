@@ -4,6 +4,8 @@ import { Helmet } from "react-helmet-async";
 const TOOLS = [
   {id:"view",
     name: "PDF Viewer",
+    shortName: "Viewer",
+    status: "ready",
     description:
       "Open and read local PDF files with page navigation, zoom, and text search.",
     icon: (
@@ -56,6 +58,8 @@ const TOOLS = [
   {
     id: "merge",
     name: "PDF Merger",
+    shortName: "Merge",
+    status: "soon",
     description:
       "Combine multiple PDF files into a single document. Drag to reorder pages.",
     icon: (
@@ -95,6 +99,8 @@ const TOOLS = [
   },
   {id:"split",
     name: "Splitter",
+    shortName: "Split",
+    status: "soon",
     description:
       "Extract specific pages or split a PDF into individual files by range.",
     icon: (
@@ -126,6 +132,8 @@ const TOOLS = [
   },
   {id:"extract",
     name: "Text Extract",
+    shortName: "Extract",
+    status: "soon",
     description:
       "Pull all text content out of a PDF for copying, searching or further processing.",
     icon: (
@@ -178,24 +186,42 @@ const TOOLS = [
 ];
 
 function ToolCard({ tool }) {
+  const ready = tool.status === "ready";
+
   return (
-    <div className="bg-[#111] border-[0.5px] border-[#1E1E1E] rounded-xl p-6 opacity-50 cursor-default transition-colors duration-200 hover:border-[#4ECDC455]">
-      {/* Icon Wrap */}
-      <div className="w-12 h-12 rounded-xl border-[0.5px] border-[#2A2A2A] flex items-center justify-center text-[#3A3A3A] mb-4">
-        {tool.icon}
+    <div
+      className={`relative p-8 rounded-[24px] border transition-all duration-300 flex flex-col h-full ${
+        ready
+          ? "group cursor-pointer bg-[#111] border-[#222] hover:bg-[rgba(255,95,31,0.04)] hover:border-[#ff5f1f] hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(255,95,31,0.08)]"
+          : "cursor-default bg-[#111] border-[#1a1a1a] opacity-50"
+      }`}
+    >
+      <span
+        className={`absolute top-6 right-6 text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-full border ${
+          ready
+            ? "border-[#FF5F1F]/30 text-[#ff5f1f] bg-[#ff5f1f]/10"
+            : "border-[#333] text-[#666] bg-transparent"
+        }`}
+      >
+        {ready ? "Ready" : "Soon"}
+      </span>
+
+      <div
+        className={`w-16 h-16 rounded-[18px] border flex items-center justify-center mb-6 transition-all duration-300 ${
+          ready
+            ? "border-[#333] text-[#888] bg-[#161616] group-hover:border-[#ff5f1f]/50 group-hover:text-[#ff5f1f] group-hover:bg-[#ff5f1f]/10"
+            : "border-[#222] text-[#555] bg-[#161616]"
+        }`}
+      >
+        <div className="w-8 h-8">{tool.icon}</div>
       </div>
 
-      <div className="text-[15px] font-medium text-[#F5F0EB] mb-1.5">
+      <div className="text-[20px] font-semibold text-[#F5F0EB] mb-3">
         {tool.name}
       </div>
 
-      <div className="text-xs text-[#555] leading-[1.65]">
+      <div className="text-[14px] text-[#888] leading-[1.6]">
         {tool.description}
-      </div>
-
-      {/* Coming Soon Badge */}
-      <div className="inline-block text-[10px] tracking-widest uppercase px-2 py-0.75 rounded-full border-[0.5px] border-[#2A2A2A] text-[#3A3A3A] mt-2.5">
-        Coming Soon
       </div>
     </div>
   );
@@ -233,7 +259,7 @@ export default function PDFHub() {
           PDF
         </div>
         <div className="text-[13px] text-[#555]">
-          PDF tools are in development — coming soon.
+          View PDFs locally. More tools are coming soon.
         </div>
       </div>
 
@@ -244,13 +270,41 @@ export default function PDFHub() {
         Planned Tools
       </div>
 
-      {/* Auto-filling Grid */}
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3">
+      {/* Mobile App Drawer */}
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-y-8 gap-x-4 pt-4 md:hidden">
         {TOOLS.map((t) => (
-          <div onClick={() => navigate(`/pdf/${t.id}`)}>
+          <div
+            key={t.id}
+            className={`flex flex-col items-center select-none ${t.status === "ready" ? "cursor-pointer active:scale-95 transition-transform" : "opacity-40"}`}
+            onClick={
+              t.status === "ready" ? () => navigate(`/pdf/${t.id}`) : undefined
+            }
+          >
+            <div className="relative w-[72px] h-[72px] rounded-[18px] bg-[#1a1a1a] border border-[#2a2a2a] flex items-center justify-center mb-2.5 shadow-lg">
+              <div className="w-8 h-8 text-[#f5f0eb]">{t.icon}</div>
+              {t.status !== "ready" && (
+                <span className="absolute -top-2 -right-2 bg-[#222] border border-[#333] text-[#aaa] text-[9px] font-bold px-1.5 py-0.5 rounded-md">
+                  SOON
+                </span>
+              )}
+            </div>
+            <span className="text-[13px] font-medium text-[#ccc] tracking-wide">
+              {t.shortName}
+            </span>
+          </div>
+        ))}
+      </div>
 
-          
-          <ToolCard key={t.name} tool={t} />
+      {/* Desktop Dashboard Cards */}
+      <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-5 pb-4">
+        {TOOLS.map((t) => (
+          <div
+            key={t.id}
+            onClick={
+              t.status === "ready" ? () => navigate(`/pdf/${t.id}`) : undefined
+            }
+          >
+            <ToolCard tool={t} />
           </div>
         ))}
       </div>
